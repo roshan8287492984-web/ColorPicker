@@ -1,8 +1,3 @@
-/* =========================================================
-   COLORPICK - GA4 ENGAGEMENT TRACKING
-   Uses the existing GA4 property. No personal data or color
-   values are sent; only anonymous interaction event names.
-========================================================= */
 (function () {
   "use strict";
 

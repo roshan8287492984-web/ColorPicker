@@ -1,7 +1,3 @@
-/* =====================================================
-   THEME
-===================================================== */
-
 const themeBtn =
     document.getElementById("themeBtn");
 
@@ -85,8 +81,6 @@ themeBtn.addEventListener(
 
 const palettes = [
 
-/* ================= SUNSET ================= */
-
 {
     name:"Sunset Dream",
     category:"Sunset",
@@ -147,8 +141,6 @@ const palettes = [
     colors:["#FFCAD4","#F4ACB7","#9D8189"]
 },
 
-
-/* ================= OCEAN ================= */
 
 {
     name:"Ocean Breeze",
@@ -211,8 +203,6 @@ const palettes = [
 },
 
 
-/* ================= PASTEL ================= */
-
 {
     name:"Pastel Dream",
     category:"Pastel",
@@ -273,8 +263,6 @@ const palettes = [
     colors:["#D0F4DE","#A9DEF9","#E4C1F9"]
 },
 
-
-/* ================= DARK ================= */
 
 {
     name:"Midnight",
@@ -337,8 +325,6 @@ const palettes = [
 },
 
 
-/* ================= NATURE ================= */
-
 {
     name:"Forest",
     category:"Nature",
@@ -399,8 +385,6 @@ const palettes = [
     colors:["#606C38","#BC6C25","#DDA15E"]
 },
 
-
-/* ================= NEON ================= */
 
 {
     name:"Neon Pink",
@@ -463,8 +447,6 @@ const palettes = [
 },
 
 
-/* ================= WARM ================= */
-
 {
     name:"Warm Coffee",
     category:"Warm",
@@ -525,8 +507,6 @@ const palettes = [
     colors:["#9A3412","#EA580C","#FDBA74"]
 },
 
-
-/* ================= COOL ================= */
 
 {
     name:"Cool Breeze",
@@ -589,8 +569,6 @@ const palettes = [
 },
 
 
-/* ================= MINIMAL ================= */
-
 {
     name:"Minimal White",
     category:"Minimal",
@@ -651,8 +629,6 @@ const palettes = [
     colors:["#292524","#78716C","#D6D3D1"]
 },
 
-
-/* ================= EXTRA GENERAL PALETTES ================= */
 
 {
     name:"Royal Purple",
@@ -1015,10 +991,6 @@ const palettes = [
 }
 
 ];
-/* =====================================================
-   ELEMENTS
-===================================================== */
-
 const paletteGrid =
     document.getElementById(
         "paletteGrid"
@@ -1086,10 +1058,6 @@ const categoryLabels = {
     tr:{All:'Tümü',Sunset:'Gün batımı',Ocean:'Okyanus',Pastel:'Pastel',Dark:'Koyu',Nature:'Doğa',Neon:'Neon',Summer:'Yaz',Holiday:'Tatil',Autumn:'Sonbahar',Food:'Yemek',Creative:'Yaratıcı',Business:'İş'}
 };
 const currentCategoryLabels = categoryLabels[document.documentElement.lang] || categoryLabels.en;
-
-/* =====================================================
-   CATEGORIES
-===================================================== */
 
 const categories = [
     "All",
@@ -1173,10 +1141,6 @@ categories.forEach(
 );
 
 
-/* =====================================================
-   SEARCH
-===================================================== */
-
 paletteSearch.addEventListener(
     "input",
     () => {
@@ -1189,10 +1153,6 @@ paletteSearch.addEventListener(
     }
 );
 
-
-/* =====================================================
-   FILTER
-===================================================== */
 
 function getFilteredPalettes() {
 
@@ -1232,10 +1192,6 @@ function getFilteredPalettes() {
 
 }
 
-
-/* =====================================================
-   RENDER
-===================================================== */
 
 function renderPalettes() {
 
@@ -1306,10 +1262,6 @@ function renderPalettes() {
 
 }
 
-
-/* =====================================================
-   CREATE CARD
-===================================================== */
 
 function createPaletteCard(
     paletteData
@@ -1409,10 +1361,6 @@ function createPaletteCard(
     `;
 
 
-    /* =================================================
-       CLICK INDIVIDUAL COLOR
-    ================================================= */
-
     card
     .querySelectorAll(
         ".color-block"
@@ -1444,10 +1392,6 @@ function createPaletteCard(
     );
 
 
-    /* =================================================
-       COPY ENTIRE PALETTE
-    ================================================= */
-
     card
     .querySelector(
         ".copy-palette"
@@ -1476,10 +1420,6 @@ function createPaletteCard(
         }
     );
 
-
-    /* =================================================
-       FAVORITE
-    ================================================= */
 
     card
     .querySelector(
@@ -1517,10 +1457,6 @@ function createPaletteCard(
     );
 
 
-    /* =================================================
-       ADD PALETTE
-    ================================================= */
-
     card
     .querySelector(
         ".add-color"
@@ -1557,10 +1493,6 @@ function createPaletteCard(
 }
 
 
-/* =====================================================
-   COPY COLOR
-===================================================== */
-
 function copyColor(color) {
 
     navigator.clipboard.writeText(
@@ -1575,10 +1507,6 @@ function copyColor(color) {
 
 }
 
-
-/* =====================================================
-   TOAST
-===================================================== */
 
 let toastTimer;
 
@@ -1627,10 +1555,6 @@ function showToast(
 }
 
 
-/* =====================================================
-   LOAD MORE
-===================================================== */
-
 loadMoreBtn.addEventListener(
     "click",
     () => {
@@ -1643,9 +1567,5 @@ loadMoreBtn.addEventListener(
     }
 );
 
-
-/* =====================================================
-   INITIALIZE
-===================================================== */
 
 renderPalettes();

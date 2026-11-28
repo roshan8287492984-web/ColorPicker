@@ -1,30 +1,3 @@
-/* =========================================================
-   COLORPICK
-   MAIN COLOR PICKER SCRIPT
-   =========================================================
-
-   Features:
-   - Light / Dark mode
-   - Image upload
-   - Drag & Drop
-   - Image preview
-   - Canvas color picker
-   - Magnifier
-   - HEX / RGB / HSL
-   - Copy color values
-   - My Palette
-   - Remove colors
-   - Clear palette
-   - New Image
-   - Safe file validation
-   - Safe initialization
-========================================================= */
-
-
-/* =========================================================
-   WAIT UNTIL THE PAGE IS READY
-========================================================= */
-
 document.addEventListener(
     "DOMContentLoaded",
     function () {
@@ -36,16 +9,8 @@ document.addEventListener(
 
 
 
-/* =========================================================
-   MAIN INITIALIZATION
-========================================================= */
-
 function initializeColorPick() {
 
-
-    /* =====================================================
-       ELEMENTS
-    ===================================================== */
 
     const themeBtn =
         document.getElementById(
@@ -149,10 +114,6 @@ function initializeColorPick() {
 
 
 
-    /* =====================================================
-       CANVAS CONTEXT
-    ===================================================== */
-
     let ctx = null;
 
 
@@ -170,10 +131,6 @@ function initializeColorPick() {
 
 
 
-    /* =====================================================
-       STATE
-    ===================================================== */
-
     let selectedColor =
         "#FFFFFF";
 
@@ -189,10 +146,6 @@ function initializeColorPick() {
         false;
 
 
-
-    /* =====================================================
-       SAFETY CHECK
-    ===================================================== */
 
     if (!imageInput) {
 
@@ -221,10 +174,6 @@ function initializeColorPick() {
     }
 
 
-
-    /* =====================================================
-       THEME
-    ===================================================== */
 
     function applyTheme(theme) {
 
@@ -277,10 +226,6 @@ function initializeColorPick() {
 
 
 
-    /* =====================================================
-       LOAD SAVED THEME
-    ===================================================== */
-
     let savedTheme =
         "light";
 
@@ -309,10 +254,6 @@ function initializeColorPick() {
     );
 
 
-
-    /* =====================================================
-       THEME BUTTON
-    ===================================================== */
 
     if (themeBtn) {
 
@@ -361,10 +302,6 @@ function initializeColorPick() {
     }
 
 
-
-    /* =====================================================
-       TOAST
-    ===================================================== */
 
     function showToast(
         message,
@@ -461,10 +398,6 @@ function initializeColorPick() {
 
 
 
-    /* =====================================================
-       ESCAPE HTML
-    ===================================================== */
-
     function escapeHtml(
         value
     ) {
@@ -494,10 +427,6 @@ function initializeColorPick() {
     }
 
 
-
-    /* =====================================================
-       COPY TEXT
-    ===================================================== */
 
     async function copyText(
         text,
@@ -648,10 +577,6 @@ function initializeColorPick() {
 
 
 
-    /* =====================================================
-       IMAGE INPUT
-    ===================================================== */
-
     if (imageInput) {
 
         imageInput.addEventListener(
@@ -686,15 +611,6 @@ function initializeColorPick() {
     }
 
 
-
-    /* =====================================================
-       UPLOAD BOX CLICK
-       
-       This is intentionally explicit.
-       It makes the entire upload area clickable
-       even if the HTML label behavior is affected
-       by another element/CSS rule.
-    ===================================================== */
 
     if (uploadBox && imageInput) {
 
@@ -733,10 +649,6 @@ function initializeColorPick() {
 
 
 
-    /* =====================================================
-       KEYBOARD ACCESS FOR UPLOAD BOX
-    ===================================================== */
-
     if (uploadBox && imageInput) {
 
         uploadBox.setAttribute(
@@ -773,10 +685,6 @@ function initializeColorPick() {
     }
 
 
-
-    /* =====================================================
-       HANDLE IMAGE FILE
-    ===================================================== */
 
     function handleImageFile(
         file
@@ -853,10 +761,6 @@ function initializeColorPick() {
     }
 
 
-
-    /* =====================================================
-       LOAD IMAGE
-    ===================================================== */
 
     function loadImage(
         file
@@ -1060,10 +964,6 @@ function initializeColorPick() {
 
 
 
-    /* =====================================================
-       DRAW IMAGE TO CANVAS
-    ===================================================== */
-
     function drawImageToCanvas(
         img
     ) {
@@ -1182,10 +1082,6 @@ function initializeColorPick() {
 
 
 
-    /* =====================================================
-       DRAG OVER
-    ===================================================== */
-
     if (uploadBox) {
 
         uploadBox.addEventListener(
@@ -1219,10 +1115,6 @@ function initializeColorPick() {
 
 
 
-    /* =====================================================
-       DRAG ENTER
-    ===================================================== */
-
     if (uploadBox) {
 
         uploadBox.addEventListener(
@@ -1245,10 +1137,6 @@ function initializeColorPick() {
     }
 
 
-
-    /* =====================================================
-       DRAG LEAVE
-    ===================================================== */
 
     if (uploadBox) {
 
@@ -1286,10 +1174,6 @@ function initializeColorPick() {
     }
 
 
-
-    /* =====================================================
-       DROP
-    ===================================================== */
 
     if (uploadBox) {
 
@@ -1334,10 +1218,6 @@ function initializeColorPick() {
     }
 
 
-
-    /* =====================================================
-       CANVAS POSITION
-    ===================================================== */
 
     function getCanvasPosition(
         event
@@ -1425,10 +1305,6 @@ function initializeColorPick() {
 
 
 
-    /* =====================================================
-       PICK COLOR
-    ===================================================== */
-
     if (canvas) {
 
         canvas.addEventListener(
@@ -1495,10 +1371,6 @@ function initializeColorPick() {
     }
 
 
-
-    /* =====================================================
-       MAGNIFIER
-    ===================================================== */
 
     if (canvas) {
 
@@ -1600,10 +1472,6 @@ function initializeColorPick() {
 
 
 
-    /* =====================================================
-       MAGNIFIER LEAVE
-    ===================================================== */
-
     if (
         canvas &&
         magnifier
@@ -1622,10 +1490,6 @@ function initializeColorPick() {
     }
 
 
-
-    /* =====================================================
-       UPDATE COLOR
-    ===================================================== */
 
     function updateColor(
         r,
@@ -1700,11 +1564,6 @@ function initializeColorPick() {
 
 
 
-    /* =====================================================
-       CLOSEST CSS COLOR NAME
-       Names are labels for orientation, not exact color values.
-    ===================================================== */
-
     function getClosestCssColorName(r, g, b) {
         const namedColors = {
             "Black": [0, 0, 0], "White": [255, 255, 255],
@@ -1749,10 +1608,6 @@ function initializeColorPick() {
     }
 
 
-    /* =====================================================
-       RGB TO HEX
-    ===================================================== */
-
     function rgbToHex(
         r,
         g,
@@ -1790,10 +1645,6 @@ function initializeColorPick() {
     }
 
 
-
-    /* =====================================================
-       RGB TO HSL
-    ===================================================== */
 
     function rgbToHsl(
         r,
@@ -1920,10 +1771,6 @@ function initializeColorPick() {
 
 
 
-    /* =====================================================
-       COPY BUTTONS
-    ===================================================== */
-
     document
         .querySelectorAll(
             ".copy-btn"
@@ -1976,10 +1823,6 @@ function initializeColorPick() {
         );
 
 
-
-    /* =====================================================
-       ADD TO MY PALETTE
-    ===================================================== */
 
     if (addColorBtn) {
 
@@ -2070,10 +1913,6 @@ function initializeColorPick() {
     }
 
 
-
-    /* =====================================================
-       RENDER MY PALETTE
-    ===================================================== */
 
     function renderMyPalette() {
 
@@ -2230,10 +2069,6 @@ function initializeColorPick() {
 
 
 
-    /* =====================================================
-       REMOVE COLOR
-    ===================================================== */
-
     function removeColor(
         index
     ) {
@@ -2273,10 +2108,6 @@ function initializeColorPick() {
     }
 
 
-
-    /* =====================================================
-       CLEAR ALL
-    ===================================================== */
 
     if (clearPaletteBtn) {
 
@@ -2319,10 +2150,6 @@ function initializeColorPick() {
     }
 
 
-
-    /* =====================================================
-       NEW IMAGE
-    ===================================================== */
 
     if (newImageBtn) {
 
@@ -2424,10 +2251,6 @@ function initializeColorPick() {
 
 
 
-    /* =====================================================
-       RESET IMAGE INPUT
-    ===================================================== */
-
     function resetImageInput() {
 
         if (imageInput) {
@@ -2446,17 +2269,9 @@ function initializeColorPick() {
 
 
 
-    /* =====================================================
-       INITIAL PALETTE
-    ===================================================== */
-
     renderMyPalette();
 
 
-
-    /* =====================================================
-       DEBUG MESSAGE
-    ===================================================== */
 
     console.log(
         "Image Color Picker Online initialized successfully."

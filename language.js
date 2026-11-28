@@ -1,15 +1,7 @@
-/* =========================================================
-   COLORPICK LANGUAGE SYSTEM
-========================================================= */
-
 (function () {
 
     "use strict";
 
-
-    /* =====================================================
-       LANGUAGE / URL CONFIGURATION
-    ===================================================== */
 
     const LANGUAGE_STORAGE_KEY = "colorpick-language";
     const DEFAULT_LANGUAGE = "en";
@@ -110,10 +102,6 @@
         return SCRIPT_BASE + folder + "/" + (page === "index.html" ? indexFile : page);
     }
 
-
-    /* =====================================================
-       LANGUAGE DATA
-    ===================================================== */
 
     const translations = {
 
@@ -264,10 +252,6 @@
 
         },
 
-
-        /* =================================================
-           HINDI
-        ================================================= */
 
         hi: {
             aboutUs:
@@ -423,10 +407,6 @@
         },
 
 
-        /* =================================================
-           SPANISH
-        ================================================= */
-
         es: {
             aboutUs:
                 'Sobre nosotros',
@@ -580,10 +560,6 @@
 
         },
 
-
-        /* =================================================
-           FRENCH
-        ================================================= */
 
         fr: {
             aboutUs:
@@ -739,10 +715,6 @@
         },
 
 
-        /* =================================================
-           GERMAN
-        ================================================= */
-
         de: {
             aboutUs:
                 'Über uns',
@@ -896,10 +868,6 @@
 
         },
 
-
-        /* =================================================
-           JAPANESE
-        ================================================= */
 
         ja: {
             aboutUs:
@@ -1687,10 +1655,6 @@
 
 
 
-    /* =====================================================
-       LANGUAGE NAMES
-    ===================================================== */
-
     const languageNames = {
         en: "English",
         hi: "हिंदी",
@@ -1714,10 +1678,6 @@
 
 
 
-    /* =====================================================
-       TRANSLATE PAGE
-    ===================================================== */
-
     function translatePage(language) {
 
         if (!translations[language]) {
@@ -1734,10 +1694,6 @@
 
         const dictionary = translations[currentLanguage];
 
-
-        /* ================================================
-           TEXT ELEMENTS
-        ================================================ */
 
         document
             .querySelectorAll(
@@ -1764,10 +1720,6 @@
 
 
 
-        /* ================================================
-           PLACEHOLDERS
-        ================================================ */
-
         document
             .querySelectorAll(
                 "[data-i18n-placeholder]"
@@ -1793,10 +1745,6 @@
 
 
 
-        /* ================================================
-           LANGUAGE BUTTON
-        ================================================ */
-
         const languageCurrent =
             document.getElementById(
                 "languageCurrent"
@@ -1814,18 +1762,10 @@
 
 
 
-        /* ================================================
-           HTML LANGUAGE ATTRIBUTE
-        ================================================ */
-
         document.documentElement.lang =
             currentLanguage;
 
 
-
-        /* ================================================
-           UPDATE PAGE TITLE
-        ================================================ */
 
         updateDocumentTitle(
             currentLanguage
@@ -1841,10 +1781,6 @@
     }
 
 
-
-    /* =====================================================
-       PAGE TITLE
-    ===================================================== */
 
     function updateDocumentTitle(language) {
         const path = window.location.pathname.toLowerCase();
@@ -1904,19 +1840,6 @@
         document.title = (titles[language] && titles[language][page]) || titles.en[page];
     }
 
-    /* =====================================================
-       SHARED PAGE TRANSLATIONS
-       The original language system only translated elements
-       carrying data-i18n. The other pages did not have those
-       attributes, so their menu worked but their content stayed
-       English. This layer translates those pages too.
-    ===================================================== */
-    /* =====================================================
-       PALETTE PAGE TRANSLATIONS
-       The palette page contains a few static SEO/FAQ strings that were
-       not part of the original data-i18n system. Keep these translated
-       so every locale has a consistent, complete page.
-    ===================================================== */
     const paletteTranslations = {
       en:{seoTitle:'Explore Palette Ideas for Every Creative Project',quick:'Quick answers',intro:'Quick answers to common questions about Image Color Picker Online palettes.',q1:'What are color palettes used for?',a1:'A color palette groups colors that work well together for websites, interfaces, branding, illustrations and other creative projects.',q2:'Can I copy a HEX color from a palette?',a2:'Yes. Select a palette color to copy its HEX value, then use that color in your design workflow.',rights:'All rights reserved.'},
       hi:{seoTitle:'हर रचनात्मक प्रोजेक्ट के लिए कलर पैलेट आइडिया देखें',quick:'त्वरित उत्तर',intro:'Image Color Picker Online पैलेट्स से जुड़े सामान्य सवालों के त्वरित उत्तर।',q1:'कलर पैलेट का उपयोग किस लिए किया जाता है?',a1:'कलर पैलेट उन रंगों का समूह है जो वेबसाइट, इंटरफेस, ब्रांडिंग, इलस्ट्रेशन और अन्य रचनात्मक प्रोजेक्ट में साथ अच्छे लगते हैं।',q2:'क्या मैं पैलेट से HEX रंग कॉपी कर सकता हूँ?',a2:'हाँ। पैलेट में किसी रंग को चुनें और उसका HEX मान कॉपी करें, फिर उसे अपने डिज़ाइन में उपयोग करें।',rights:'सर्वाधिकार सुरक्षित।'},
@@ -2790,11 +2713,6 @@
     }
 };
 
-    /* =====================================================
-       LEGAL / INFORMATION PAGES
-       These pages are part of the same MPA and use the same
-       language preference as the color tools.
-    ===================================================== */
     const legalTranslations = {
       en: {
         about:{badge:'🎨 About Image Color Picker Online',title:'About Image Color Picker Online',desc:'Simple browser-based color tools for discovering, understanding and using colors with confidence.',h:['Our purpose','What we build','Designed for practical work','Browser-first experience','Our approach to improvement','Independent use','Get in touch']},
@@ -3055,10 +2973,6 @@
 
 
 
-    /* =====================================================
-       LANGUAGE DROPDOWN
-    ===================================================== */
-
     const languageBtn =
         document.getElementById(
             "languageBtn"
@@ -3071,10 +2985,6 @@
         );
 
 
-
-    /* =====================================================
-       LANGUAGE SEARCH / COMPACT MENU
-    ===================================================== */
 
     const INITIAL_LANGUAGE_COUNT = 6;
 
@@ -3146,10 +3056,6 @@
         updateLanguageOptions();
     }
 
-
-    /* =====================================================
-       OPEN / CLOSE MENU
-    ===================================================== */
 
     function closeLanguageMenu() {
 
@@ -3255,10 +3161,6 @@
 
 
 
-    /* =====================================================
-       LANGUAGE OPTIONS
-    ===================================================== */
-
     document
         .querySelectorAll(
             "[data-language]"
@@ -3330,10 +3232,6 @@
 
 
 
-    /* =====================================================
-       CLOSE WHEN CLICKING OUTSIDE
-    ===================================================== */
-
     document.addEventListener(
         "click",
         function (event) {
@@ -3352,10 +3250,6 @@
     );
 
 
-
-    /* =====================================================
-       ESCAPE KEY
-    ===================================================== */
 
     document.addEventListener(
         "keydown",
@@ -3403,10 +3297,6 @@
       if (translations[lang]) Object.assign(translations[lang], sharedLabelOverrides[lang]);
     });
 
-    /* =====================================================
-       INITIALIZE
-    ===================================================== */
-
     translatePage(
         currentLanguage
     );
@@ -3435,11 +3325,6 @@
     );
 
 })();
-/* =========================================================
-   MOBILE NAVIGATION MENU
-   Turns the desktop navigation into a compact dropdown on
-   phones and small tablets.
-========================================================= */
 (function () {
     "use strict";
 
